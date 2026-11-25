@@ -11,9 +11,17 @@ include:
       - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     inputs:
       build-job-image: "espressif/idf:latest"
-      test-job-image: "$CI_REGISTRY/ci/images/idf-v6.2-target-test:1"
+      test-job-image: "$CI_REGISTRY/ci/images/idf-v6.3-target-test:1"
       build-job-tags: ["brew", "build"]
       job-suffix: ":idf-latest"
+  - component: $CI_SERVER_FQDN/ci/actions/idf-dynamic-pipeline/ci-component@main
+    rules:
+      - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    inputs:
+      build-job-image: "espressif/idf:release-v6.2"
+      test-job-image: "$CI_REGISTRY/ci/images/idf-v6.2-target-test:1"
+      build-job-tags: ["brew", "build"]
+      job-suffix: ":idf-v6.2"
   - component: $CI_SERVER_FQDN/ci/actions/idf-dynamic-pipeline/ci-component@main
     rules:
       - if: $CI_PIPELINE_SOURCE == "merge_request_event"
